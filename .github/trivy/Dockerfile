@@ -1,0 +1,3 @@
+FROM docker.io/aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c AS scanner
+FROM scratch
+COPY --from=scanner /usr/local/bin/trivy /trivy

@@ -97,15 +97,14 @@ jobs:
       - name: Test transcription through both SDKs
         run: uv run --locked python scripts/smoke.py /tmp/speech.m4a
       # Report findings in the log; functional tests gate publication.
-      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
+      - name: Extract the pinned Trivy binary for this runner
         continue-on-error: true
-        with:
-          version: v0.76.1
+        run: docker buildx build --output "type=local,dest=$RUNNER_TEMP/trivy-bin" .github/trivy
       - name: Report image vulnerabilities
         continue-on-error: true
         run: |
           for component in api worker; do
-            trivy image --scanners vuln --exit-code 0 "parakeet-$component:test"
+            "$RUNNER_TEMP/trivy-bin/trivy" image --scanners vuln --exit-code 0 "parakeet-$component:test"
           done
       - name: Log in to GHCR
         if: env.PUBLISH == 'true'
