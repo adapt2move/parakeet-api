@@ -9,8 +9,7 @@ Original model: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
 Copyright NVIDIA Corporation. Model license: CC-BY-4.0
 https://creativecommons.org/licenses/by/4.0/legalcode
 Conversion source: https://github.com/k2-fsa/sherpa-onnx
-Archive: sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
-SHA256: 5793d0fd397c5778d2cf2126994d58e9d56b1be7c04d13c7a15bb1b4eafb16bf
+Model files: https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tree/2bda32ec70b097a55adaa07d9a7173915b43cc78
 Changes to weights: ONNX conversion and INT8 quantization by upstream.
 No endorsement by NVIDIA, OpenAI or AssemblyAI is implied.
 

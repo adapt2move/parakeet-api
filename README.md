@@ -178,4 +178,4 @@ The smoke test submits three queued AssemblyAI requests and one OpenAI request, 
 
 Copyright 2026 Adapt2Move GmbH and contributors.
 
-Application code is licensed under [EUPL-1.2](LICENSE). The worker contains [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) weights under CC-BY-4.0, converted to INT8 ONNX by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). See [NOTICE](NOTICE) for attribution and the pinned archive checksum. Dependencies retain their own licenses. This project is not affiliated with OpenAI or AssemblyAI.
+Application code is licensed under [EUPL-1.2](LICENSE). The worker contains [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) weights under CC-BY-4.0, converted to INT8 ONNX by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). See [NOTICE](NOTICE) for attribution and the pinned model revision. Dependencies retain their own licenses. This project is not affiliated with OpenAI or AssemblyAI.
