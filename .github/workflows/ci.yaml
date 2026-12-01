@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  # Weekly rebuild picks up Wolfi security fixes even without commits.
+  schedule:
+    - cron: '17 4 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -79,6 +82,8 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           load: true
           tags: parakeet-worker:test
+          # Always resolve current runtime packages instead of a cached APK layer.
+          no-cache-filters: worker-rootfs
           cache-from: type=gha,scope=worker-${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=worker-${{ matrix.arch }}
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -143,8 +148,13 @@ jobs:
           SHA: ${{ github.sha }}
           REF_NAME: ${{ github.ref_name }}
         run: |
+          # main-<sha>-<UTC timestamp> (as for hci images) lets Flux image automation roll out every main build,
+          # including scheduled rebuilds of the same commit.
+          build_tag="main-${SHA::12}-$(date -u +%Y%m%d%H%M%S)"
           for component in api worker; do
             image="ghcr.io/adapt2move/parakeet-$component"
-            docker buildx imagetools create --tag "$image:sha-$SHA" --tag "$image:$REF_NAME" \
+            tags=(--tag "$image:sha-$SHA" --tag "$image:$REF_NAME")
+            if [ "$REF_NAME" = main ]; then tags+=(--tag "$image:$build_tag"); fi
+            docker buildx imagetools create "${tags[@]}" \
               "$image:sha-$SHA-amd64" "$image:sha-$SHA-arm64"
           done
