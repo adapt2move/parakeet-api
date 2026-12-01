@@ -146,7 +146,7 @@ Run readiness/liveness checks for the API and the worker independently. API read
 
 ## Development and CI
 
-The API is Go 1.27.3 with the standard library only, in `cmd/parakeet-api` and `internal/`. The worker is Python 3.15.1, in `parakeet_api/`. Its health endpoint uses Starlette directly; Pydantic validates transcription results. Use uv 0.13.5 or newer; `.python-version` pins the development interpreter.
+The API is Go 1.27.3 with the standard library only, in `cmd/parakeet-api` and `internal/`. The worker is Python 3.15 (current Wolfi patch release at build time), in `parakeet_api/`. Its health endpoint uses Starlette directly; Pydantic validates transcription results. Use uv 0.13.5 or newer; `.python-version` pins the development interpreter.
 
 ```sh
 gofmt -l .
