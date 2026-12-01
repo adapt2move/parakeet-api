@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM cgr.dev/chainguard/python:latest-dev@sha256:1689a3c901b8161dc118eca7fce9c0705fdd92c7b2ee373a27d229fcabe79fee AS python-build
+FROM cgr.dev/chainguard/python:latest-dev@sha256:98a454b333973e5829d56719e22ea0a27588264e905c2884b51d720e8d030c4b AS python-build
 USER root
 
 FROM python-build AS model
 COPY scripts/download_model.py /tmp/download_model.py
 RUN python /tmp/download_model.py
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS api-build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS api-build
 ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod ./
