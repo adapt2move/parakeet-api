@@ -51,11 +51,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-install-project --no-build --extra worker --python /usr/bin/python3.15
 
 FROM python-build AS worker-rootfs
-ARG PYTHON_VERSION=3.15.1_git20261024-r0
 # Install only runtime packages into an empty root. Keep the APK database for scanners.
+# Packages float within Python 3.15 so every build picks up current Wolfi security
+# fixes; CI rebuilds this stage without cache (no-cache-filters) on every run.
 RUN apk --root /runtime --initdb --no-scripts --keys-dir /etc/apk/keys \
     --repositories-file /etc/apk/repositories add --no-cache \
-    python-3.15=${PYTHON_VERSION} libstdc++ libgomp ca-certificates-bundle wolfi-baselayout \
+    python-3.15 libstdc++ libgomp ca-certificates-bundle wolfi-baselayout \
     && mkdir -p /runtime/scratch \
     && chown 10001:10001 /runtime/scratch
 
