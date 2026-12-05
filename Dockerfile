@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM cgr.dev/chainguard/python:latest-dev@sha256:be3186ca62d4036a6cdcecb13150314783c36655b14579d96edb30c930d8c0cf AS python-build
+FROM cgr.dev/chainguard/python:latest-dev@sha256:b00f13b4fa2adacf63ae845c9189b0d124577fb3e00fc90cbe0190bb6bd9f5c3 AS python-build
 USER root
 
 FROM python-build AS model
