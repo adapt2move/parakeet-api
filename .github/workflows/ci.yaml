@@ -32,9 +32,9 @@ jobs:
           if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
           go vet ./...
           go test -race ./...
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
-          version: '0.13.10'
+          version: '0.13.12'
       - name: Install Python dependencies
         run: uv sync --locked
       - name: Python lint and tests
@@ -86,9 +86,9 @@ jobs:
           no-cache-filters: worker-rootfs
           cache-from: type=gha,scope=worker-${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=worker-${{ matrix.arch }}
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
-          version: '0.13.10'
+          version: '0.13.12'
       - name: Install smoke test dependencies
         run: uv sync --locked
       - name: Generate synthetic audio fixtures
