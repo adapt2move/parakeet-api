@@ -32,7 +32,7 @@ jobs:
           if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
           go vet ./...
           go test -race ./...
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.12'
       - name: Install Python dependencies
@@ -86,7 +86,7 @@ jobs:
           no-cache-filters: worker-rootfs
           cache-from: type=gha,scope=worker-${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=worker-${{ matrix.arch }}
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.12'
       - name: Install smoke test dependencies
