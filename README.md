@@ -162,7 +162,7 @@ uv run pytest -q
 
 Go unit tests, the contract suite and SDK tests cover fenced leases, concurrent claims, retry exhaustion, queue/storage limits, deletion, retention, request authentication, response formats and timing conversion. CI builds native amd64 and arm64 images and transcribes synthetic speech through both SDKs before pushing either image. No customer recordings belong in this repository or CI artifacts.
 
-The workflow has three jobs: `test` runs code and API checks, `containers` builds and tests each architecture, and `manifests` publishes the combined tags once both architectures pass. Pull requests and manual runs on other branches test without publishing. Trivy reports image vulnerabilities in the logs without blocking publication. Python follows `.python-version`.
+The workflow has three jobs: `test` runs code and API checks, `containers` builds and tests each architecture, and `manifests` publishes the combined tags once both architectures pass. Pull requests and manual runs on other branches test without publishing. Trivy reports image vulnerabilities in the logs without blocking publication. Python follows `.python-version`. `uv` resolves only packages released at least 3 days ago (`exclude-newer` in `pyproject.toml`), so Renovate's automerged weekly `uv.lock` refresh does not pull in packages published minutes earlier; a security fix in a Python package therefore lands after the same 3 days.
 
 To test a local recording without printing or saving its transcript:
 

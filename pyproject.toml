@@ -22,6 +22,12 @@ dev = [
     "pydantic-settings>=2,<3",
 ]
 
+[tool.uv]
+# Resolve only releases at least 3 days old, like Renovate's minimumReleaseAge.
+# Renovate automerges the weekly uv.lock refresh, which would otherwise pull in
+# transitive packages minutes after they are published.
+exclude-newer = "3 days"
+
 [tool.ruff]
 line-length = 110
 
