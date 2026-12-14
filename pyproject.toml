@@ -9,7 +9,7 @@ dependencies = ["starlette==1.10.0", "pydantic==2.14.4", "uvicorn==0.56.0", "htt
 
 [project.optional-dependencies]
 worker = [
-    "sherpa-onnx==2.0.3",
+    "sherpa-onnx==2.0.4",
     "numpy==2.5.5",
 ]
 
